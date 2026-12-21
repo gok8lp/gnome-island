@@ -8,14 +8,14 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import {Sayfa} from './sayfa.js';
-import {VERI, calistir, emojisiz, jsonAl} from '../ortak.js';
+import {VERI, calistir, emojisiz, jsonAl, sunucuAc} from '../ortak.js';
 import {ResimKaro, dugme, ipucuBagla, yayliBasma} from '../bilesenler.js';
 import {_, f} from '../dil.js';
 
 const KATEGORILER = () => [['ana', _('Sana özel')], ['one', _('Öne çıkanlar')], ['uyari', _('Takip')], ['oyun', _('Oyun')],
     ['teknoloji', _('Teknoloji')], ['anime', _('Anime')], ['gundem', _('Gündem')], ['film', _('Film')], ['youtube', 'YouTube'],
     ['kayitli', _('Kaydedilenler')]];
-const AKIS_ADRES = 'http://192.168.0.15:3012';
+const AKIS_PORT = 3012;
 
 const once = ts => {
     const s = Date.now() / 1000 - ts;
@@ -50,7 +50,10 @@ export class AkisSayfa extends Sayfa {
         });
         ust.add_child(this._cipler);
         ust.add_child(dugme('view-refresh-symbolic', _('Yenile'), () => this._al(true), {stil: 'flugel-dugme flugel-dugme-kucuk'}));
-        ust.add_child(dugme('send-to-symbolic', _('FLUGEL Akış\'ı tarayıcıda aç'), () => this._ac(AKIS_ADRES),
+        ust.add_child(dugme('send-to-symbolic', _('FLUGEL Akış\'ı tarayıcıda aç'), () => {
+            this.close();
+            calistir(sunucuAc(AKIS_PORT));
+        },
             {stil: 'flugel-dugme flugel-dugme-kucuk'}));
         this.actor.add_child(ust);
 

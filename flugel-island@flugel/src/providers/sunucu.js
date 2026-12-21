@@ -5,7 +5,7 @@
 import GLib from 'gi://GLib';
 import {createActivity} from '../activity.js';
 import {oncelik} from './provider-base.js';
-import {KIRMIZI, SARI, SOLUK, calistir, emojisiz} from '../ortak.js';
+import {KIRMIZI, SARI, SOLUK, calistir, emojisiz, sunucuAc} from '../ortak.js';
 import {vmKomut} from '../sayfalar/vm.js';
 import {kategori, sessizMi} from '../sunucu-bildirim.js';
 import {_, f} from '../dil.js';
@@ -145,7 +145,7 @@ export class AkisProvider {
             sublabel: `${son.kaynak ?? _('Akış')}${t.length > 1 ? ` · +${t.length - 1}` : ''}`,
             data: {kisa: _('Akış'), eylemler: [
                 ...(link ? [{ikon: 'send-to-symbolic', ipucu: _('Haberi aç'), fn: () => calistir(`xdg-open ${GLib.shell_quote(link)}`)}] : []),
-                {ikon: 'view-list-symbolic', ipucu: _('FLUGEL Akış'), fn: () => calistir('xdg-open http://192.168.0.15:3012')},
+                {ikon: 'view-list-symbolic', ipucu: _('FLUGEL Akış'), fn: () => calistir(sunucuAc(3012))},
             ], kapat: () => {
                 this._gizlenen = Math.max(...t.map(x => x.ts));
                 this._manager?.remove(`${this.id}:takip`);

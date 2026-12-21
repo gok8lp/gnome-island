@@ -4,7 +4,7 @@ import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Sayfa} from './sayfa.js';
-import {H, KIRMIZI, SARI, bilgiSatiri, altMenu, calistir, ikon, kac, renkli, renkSicak, renkYuzde, soluk} from '../ortak.js';
+import {H, KIRMIZI, SARI, bilgiSatiri, altMenu, calistir, ikon, kac, renkli, renkSicak, renkYuzde, soluk, sunucuAc} from '../ortak.js';
 import {Karo, Izgara, bolum, ipucuBagla} from '../bilesenler.js';
 import {Grafik} from '../grafik.js';
 import {CanliIstatistik} from '../canli-istatistik.js';
@@ -83,7 +83,7 @@ export class SistemSayfa extends Sayfa {
             this.close();
             calistir(komut);
         };
-        ac.ekle(new Karo({ikon: 'view-app-grid-symbolic', etiket: _('Sunucu paneli'), ipucu: _('Sunucu paneli'), eylem: git('xdg-open http://192.168.0.15:3010')}));
+        ac.ekle(new Karo({ikon: 'view-app-grid-symbolic', etiket: _('Sunucu paneli'), ipucu: _('Sunucu paneli'), eylem: git(sunucuAc(3010))}));
         ac.ekle(new Karo({ikon: 'network-server-symbolic', etiket: _('Durum + AI'), ipucu: _('Sunucu durumu + yapay zekâ analizi'), eylem: git(`${H}/.local/bin/sunucu-durum-ac`)}));
         ac.ekle(new Karo({ikon: 'utilities-system-monitor-symbolic', etiket: 'Netdata', ipucu: _('Netdata (canlı grafikler)'), eylem: git(`${H}/.local/bin/sunucu-ac http 19999 /`)}));
         ac.ekle(new Karo({ikon: 'computer-symbolic', etiket: _('İzleyici'), ipucu: _('Bu PC: Sistem İzleyici'), eylem: git('gnome-system-monitor')}));

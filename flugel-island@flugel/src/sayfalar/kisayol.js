@@ -5,13 +5,13 @@ import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Sayfa} from './sayfa.js';
-import {H, calistir, ekranGoruntusu, ikon} from '../ortak.js';
+import {H, calistir, ekranGoruntusu, ikon, sunucuAc} from '../ortak.js';
 import {Karo, Izgara, bolum} from '../bilesenler.js';
 import {ECLIPSE} from '../uygulamalar.js';
 import {_, f} from '../dil.js';
 
 const ac = yol => `nautilus "${yol}"`;
-const sa = (port, yol = '/', p = 'http') => `${H}/.local/bin/sunucu-ac ${p} ${port} ${yol}`;
+const sa = sunucuAc;
 // [kısa etiket, açıklama, komut, simge]
 const GRUPLAR = () => [
     [_('Klasörler'), [
@@ -48,8 +48,8 @@ const GRUPLAR = () => [
         [_('Not'), _('Hızlı not (Notlar.md)'), `gnome-text-editor ${H}/Documents/Notlar.md`, 'document-edit-symbolic'],
     ]],
     [_('Sunucu ve medya'), [
-        ['Panel', _('Sunucu paneli'), 'xdg-open http://192.168.0.15:3010', 'view-app-grid-symbolic'],
-        [_('Akış'), _('FLUGEL Akış'), 'xdg-open http://192.168.0.15:3012', 'view-list-symbolic'],
+        ['Panel', _('Sunucu paneli'), sa(3010), 'view-app-grid-symbolic'],
+        [_('Akış'), _('FLUGEL Akış'), sa(3012), 'view-list-symbolic'],
         ['Jellyfin', 'Jellyfin', sa(8096), 'applications-multimedia-symbolic'],
         ['Immich', _('Immich (fotoğraflar)'), sa(2283), 'folder-pictures-symbolic'],
         ['Nextcloud', 'Nextcloud', sa(8443, '/', 'https'), 'folder-remote-symbolic'],

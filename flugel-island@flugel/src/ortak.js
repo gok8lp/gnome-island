@@ -9,6 +9,8 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {_, f} from './dil.js';
 
 export const H = GLib.get_home_dir();
+// Sunucudaki bir sayfayı açan komut; adres kodda değil, kullanıcının sunucu-ac betiğindedir.
+export const sunucuAc = (port, yol = '/', p = 'http') => `${H}/.local/bin/sunucu-ac ${p} ${port} ${yol}`;
 export const VERI = `${H}/.local/bin/ust-panel-veri`;
 export const ONBELLEK = `${H}/.cache/sistem-bakim`;
 // ---------- renk paleti (tek yer; CSS'teki sabitler stylesheet.css başındaki tabloyla aynı) ----------

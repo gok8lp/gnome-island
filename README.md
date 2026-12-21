@@ -92,7 +92,7 @@ Ayarlardan anında dönülebilir.
 - **GNOME Shell 50 (Wayland)**
 - **Install tools:** `glib-compile-schemas` (`libglib2.0-bin` / `glib2`), `rsync`, `gsettings`
 - **Optional:** `gettext` (`msgfmt`) for compiling translations, `python3` (`venv` + `pip`) for the optional `curl_cffi` CS2 helper, Node.js + `npm` for lint/unit tests
-- **Optional server data tabs:** read JSON from small helper scripts (`ust-panel-veri`, `cs2-veri`, `vm`) in [Desktop & Server Toolkit](https://github.com/gok8lp/desktop-server-toolkit); without them the island, live activities, notifications, PiP and shortcuts still work and the data tabs show "unavailable".
+- **Optional server data tabs:** read JSON from small helper scripts (`ust-panel-veri`, `cs2-veri`, `vm`, and `sunucu-ac` to open server pages) in [Desktop & Server Toolkit](https://github.com/gok8lp/desktop-server-toolkit); without them the island, live activities, notifications, PiP and shortcuts still work and the data tabs show "unavailable".
 
 ## Install / Usage
 
