@@ -1,17 +1,14 @@
 # GNOME Island
 
-GNOME Shell 50 için kişisel bir masaüstü eklentisidir. Kurulum adımları aşağıdadır;
-üçüncü taraf kaynak ve lisanslar [THIRD_PARTY.md](THIRD_PARTY.md) içindedir.
-Kurulu eklentinin UUID ve ayar şeması mevcut ayarların korunması için değiştirilmemiştir.
+**GNOME Shell 50** için üst çubuğun tamamını yaylı animasyonla canlı etkinliklere, bildirimlere ve sekmeli kontrol kartına dönüşen siyah bir kapsüle çeviren Dynamic Island eklentisi.
+[English](README.md) · **Türkçe**
 
-
-**GNOME Shell 50** için Dynamic Island: üst çubuğun tamamı ekranın ortasında tek bir siyah kapsüle dönüşür; kapsül
-yaylı bir animasyonla canlı etkinliklere, bildirimlere ve sekmeli bir kontrol kartına dönüşür. Siyah-beyaz, karanlık
-tema, dokunmatik yüzeyli dizüstü için tasarlandı. English: [README.md](README.md)
+Kurulu eklentinin UUID ve ayar şeması mevcut ayarların korunması için değiştirilmemiştir; üçüncü taraf kaynak ve lisanslar [THIRD_PARTY.md](THIRD_PARTY.md) içindedir. Siyah-beyaz, karanlık tema, dokunmatik yüzeyli dizüstü için tasarlandı.
 
 ![kapsül](docs/kapsul.png)
 
-## Neler yapar
+## Özellikler
+
 - **Üst çubukta sadece ada.** Saat, pil, Hızlı Ayarlar, takvim, tepsi simgeleri, Etkinlikler ve çalışma alanları
   adanın içinde; Super+S, Super+V ve ses/parlaklık göstergeleri çalışmaya devam eder.
 - **Dört durum:** boşta kapsül → kompakt canlı etkinlik → yanında ikinci balonla bölünmüş → genişletilmiş kart.
@@ -58,16 +55,35 @@ tema, dokunmatik yüzeyli dizüstü için tasarlandı. English: [README.md](READ
 - **Ayarlar:** 11 sayfalık Adwaita penceresi (her ayar, sayfa sıfırlama, JSON dışa/içe aktarma, otomatik güncelleme,
   Türkçe/English).
 
-## Kurulum
+## Gereksinimler
+
+- **GNOME Shell 50 (Wayland)**
+- **Kurulum araçları:** `glib-compile-schemas` (`libglib2.0-bin` / `glib2`), `rsync`, `gsettings`
+- **İsteğe bağlı:** çeviriler için `gettext` (`msgfmt`), CS2 yardımcısındaki `curl_cffi` için `python3` (`venv` + `pip`), JS testleri için Node.js + `npm`
+- **Veri sekmeleri (isteğe bağlı):** ana [Desktop & Server Toolkit](https://github.com/gok8lp/desktop-server-toolkit) deposundaki `ust-panel-veri`, `cs2-veri` ve `vm` betiklerini kullanır; onlar olmadan da ada, canlı etkinlikler, bildirimler, PiP ve kısayollar çalışır.
+
+## Kurulum ve Kullanım
+
 ```bash
-git clone https://github.com/gok8lp/gnome-island
+git clone https://github.com/gok8lp/gnome-island.git
 cd gnome-island
 ./kur.sh
 ```
-Sonra oturumu kapatıp aç. Veri sekmeleri ana [Desktop & Server Toolkit](https://github.com/gok8lp/desktop-server-toolkit) deposundaki
-`ust-panel-veri`, `cs2-veri` ve `vm` betiklerini kullanır; onlar olmadan da ada, canlı etkinlikler, bildirimler, PiP ve
-kısayollar çalışır.
+Sonra oturumu kapatıp açın (Wayland yeni eklentileri oturum açılışında yükler).
+
+### Geliştirme
+
+```bash
+npm install
+npm run lint
+npm test
+flugel-island@flugel/po/derle.sh --kontrol
+```
+
+## Nasıl yapıldı
+
+Uygulama kodlarının çoğu AI kodlama ajanlarıyla (Claude Code, Codex, Gemini) üretildi; tasarlayan, test eden ve günlük kullanan benim.
 
 ## Lisans
-GPL-3.0-or-later. hacksynth/gnome-dynamic-island (GPL-2.0-or-later) ve HIMURAw/gnome-dynamic-island (GPL-3.0)
-çatalıdır — emeği geçenler, veri kaynakları ve markalar: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+GPL-3.0-or-later — bkz. [LICENSE](LICENSE). `hacksynth/gnome-dynamic-island` (GPL-2.0-or-later) ve `HIMURAw/gnome-dynamic-island` (GPL-3.0) çatalıdır — emeği geçenler, veri kaynakları ve markalar: [THIRD_PARTY.md](THIRD_PARTY.md).

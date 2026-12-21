@@ -1,13 +1,9 @@
 # GNOME Island
 
-A personal GNOME extension with its own settings and optional server integrations. The code targets **GNOME Shell 50**.
-For installation, see [Install](#install); third-party origins and licences are in [THIRD_PARTY.md](THIRD_PARTY.md).
-The installed UUID and settings schema keep their historic names for compatibility.
+A Dynamic Island top bar extension for **GNOME Shell 50** that turns the top panel into a black capsule morphing with damped-spring animations into live activities, notifications, and a tabbed control card.
+[English](README.md) · [Türkçe](README.tr.md)
 
-
-A Dynamic Island for **GNOME Shell 50**: the whole top bar becomes one black capsule in the middle of the screen
-that morphs with a spring animation into live activities, notifications and a tabbed control card.
-Black-and-white, dark theme, built for a laptop with a touchpad. Turkish guide: [README.tr.md](README.tr.md)
+The installed UUID and settings schema keep their historic names for compatibility; third-party origins and licences are in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ![capsule](docs/kapsul.png)
 
@@ -37,7 +33,8 @@ Ayarlardan anında dönülebilir.
 |---|---|---|
 | ![Quiet Orbit Quick](docs/v3/quick.png) | ![Quiet Orbit More](docs/v3/more.png) | ![Quiet Orbit System](docs/v3/system.png) |
 
-## What it does
+## Features
+
 - **Only the island in the top bar.** Clock, battery, Quick Settings, calendar, tray icons, Activities and
   workspaces live inside it; Super+S, Super+V and the volume/brightness popups keep working.
 - **Four states:** idle capsule (workspaces, server dot, clock, battery) → compact live activity → split with
@@ -91,19 +88,23 @@ Ayarlardan anında dönülebilir.
   automatic updates, Turkish/English language selection).
 
 ## Requirements
-GNOME Shell 50 (Wayland). The data tabs read JSON from small helper scripts (`ust-panel-veri`, `cs2-veri`, `vm`) that live in
-the main [Desktop & Server Toolkit](https://github.com/gok8lp/desktop-server-toolkit) repository and talk to a home server; without them the island,
-live activities, notifications, PiP and shortcuts still work and the data tabs show "unavailable".
 
-## Install
+- **GNOME Shell 50 (Wayland)**
+- **Install tools:** `glib-compile-schemas` (`libglib2.0-bin` / `glib2`), `rsync`, `gsettings`
+- **Optional:** `gettext` (`msgfmt`) for compiling translations, `python3` (`venv` + `pip`) for the optional `curl_cffi` CS2 helper, Node.js + `npm` for lint/unit tests
+- **Optional server data tabs:** read JSON from small helper scripts (`ust-panel-veri`, `cs2-veri`, `vm`) in [Desktop & Server Toolkit](https://github.com/gok8lp/desktop-server-toolkit); without them the island, live activities, notifications, PiP and shortcuts still work and the data tabs show "unavailable".
+
+## Install / Usage
+
 ```bash
-git clone https://github.com/gok8lp/gnome-island
+git clone https://github.com/gok8lp/gnome-island.git
 cd gnome-island
 ./kur.sh          # copies to ~/.local/share/gnome-shell/extensions, compiles schema and translations
 ```
 Then log out and back in (Wayland loads new extensions only at login).
 
-## Develop
+### Develop
+
 ```bash
 npm install
 npm run lint      # eslint (gjs style)
@@ -112,6 +113,10 @@ flugel-island@flugel/po/derle.sh --kontrol   # translations: extract, merge, com
 tests/altin/island-test.sh tests/altin/altin.sh  # headless GNOME Shell checks (virtual pointer/touchpad)
 ```
 
+## How it was built
+
+Built with AI coding agents (Claude Code, Codex, Gemini); designed, tested and used daily by me.
+
 ## Licence
-GPL-3.0-or-later. Forked from hacksynth/gnome-dynamic-island (GPL-2.0-or-later) and HIMURAw/gnome-dynamic-island
-(GPL-3.0) — see [THIRD_PARTY.md](THIRD_PARTY.md) for credits, data sources and trademarks.
+
+GPL-3.0-or-later — see [LICENSE](LICENSE). Forked from `hacksynth/gnome-dynamic-island` (GPL-2.0-or-later) and `HIMURAw/gnome-dynamic-island` (GPL-3.0) — see [THIRD_PARTY.md](THIRD_PARTY.md) for credits, data sources and trademarks.
