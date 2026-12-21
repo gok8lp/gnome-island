@@ -60,7 +60,7 @@ Kurulu eklentinin UUID ve ayar şeması mevcut ayarların korunması için deği
 - **GNOME Shell 50 (Wayland)**
 - **Kurulum araçları:** `glib-compile-schemas` (`libglib2.0-bin` / `glib2`), `rsync`, `gsettings`
 - **İsteğe bağlı:** çeviriler için `gettext` (`msgfmt`), CS2 yardımcısındaki `curl_cffi` için `python3` (`venv` + `pip`), JS testleri için Node.js + `npm`
-- **Veri sekmeleri (isteğe bağlı):** ana [Desktop & Server Toolkit](https://github.com/gok8lp/desktop-server-toolkit) deposundaki `ust-panel-veri`, `cs2-veri`, `vm` ve (sunucu sayfalarını açan) `sunucu-ac` betiklerini kullanır; onlar olmadan da ada, canlı etkinlikler, bildirimler, PiP ve kısayollar çalışır.
+- **Veri sekmeleri (isteğe bağlı):** ana [Desktop & Server Toolkit](https://github.com/gok8lp/talitha) deposundaki `ust-panel-veri`, `cs2-veri`, `vm` ve (sunucu sayfalarını açan) `sunucu-ac` betiklerini kullanır; onlar olmadan da ada, canlı etkinlikler, bildirimler, PiP ve kısayollar çalışır.
 
 ## Kurulum ve Kullanım
 
